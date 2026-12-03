@@ -8,17 +8,17 @@
 	<style>
 :root {
 	--u: 1.5vw;
-	--bg: #111;
 	--fg: #fff;
 	--border: #000;
 	--text: #000;
 }
 body {
-	margin: calc(3 * var(--u)) auto;
+	margin: 0 auto;
 	overflow-x: hidden;
 	scrollbar-width: none;
 
-	background: var(--bg);
+	background: #3b00ff;
+	background-image: linear-gradient(to bottom, #3b00ff, #00f5aa);
 	padding: 0 calc(3 * var(--u));
 	max-width: calc(90 * var(--u));
 	box-sizing: border-box;
@@ -27,8 +27,24 @@ body::-webkit-scrollbar {
 	display: none;
 }
 
+#logo {
+	width: 100%;
+	margin: 0;
+	text-align: center;
+	font-family: Arial;
+	color: #fff;
+	font-weight: 700;
+	font-size: calc(5 * var(--u));
+	margin-top: calc(3 * var(--u));
+	margin-bottom: calc(3.3 * var(--u));
+}
+#logo::selection {
+	background: #fff7;
+}
+
 #links {
 	width: 100%;
+	margin-bottom: calc(3 * var(--u));
 	display: grid;
 	grid-template-columns: repeat(auto-fit, minmax(min(25vh, 100%), 1fr));
 	gap: calc(1 * var(--u));
@@ -97,6 +113,7 @@ body::-webkit-scrollbar {
 	</style>
 </head>
 <body>
+	<h1 id="logo">p7.qwk.gg</h1>
 	<div id="links"></div>
 	<script>
 		const links = document.getElementById('links');
@@ -106,7 +123,7 @@ body::-webkit-scrollbar {
 				const a = document.createElement('a');
 				a.href = `/task?${k}`;
 				a.innerHTML = [
-					`<img src="/${k}/t.png">`,
+					`<img src="/${k}/t.png" onerror="imgerror(this)">`,
 					`<h2>${v[1]}</h2>`,
 					`<p>${v[2]}</p>`,
 					'<button>View Presentation</button>'
@@ -114,6 +131,11 @@ body::-webkit-scrollbar {
 				links.appendChild(a);
 			}
 	    });
+
+		function imgerror(i) {
+			i.src = '';
+			i.style.cssText = 'background: var(--fg); height: 20%;'
+		}
 	</script>
 </body>
 </html>
